@@ -2,7 +2,7 @@
 
 课程交付材料 · 2026-11-25 · 静态核对源码提交 `092db91`
 
-[AGENTS.md](../AGENTS.md) 是规则正文的来源。本文件按根目录规则的 1–13 顺序映射 `RULE-001` 至 `RULE-013`，逐条附上理由、证据和检查方式。项目规则已获准写入，团队评审状态均为**待团队评审**。本次只静态核对源码、架构和已有用例。检查步骤的描述与历史测试记录均不代表本次执行结果。 [PRD](../_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md) · [Epic 与验收追溯](../_bmad-output/planning-artifacts/epics.md) · [历史测试摘要](../evidence/screenshots/test-logs/historical-results.md)
+[AGENTS.md](../AGENTS.md) 是规则正文的来源。本文件按根目录规则的 1–13 顺序映射 `RULE-001` 至 `RULE-013`，逐条附上理由、证据和检查方式。本次只静态核对源码、架构和已有用例。检查步骤的描述与历史测试记录均不代表本次执行结果。 [PRD](../_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md) · [Epic 与验收追溯](../_bmad-output/planning-artifacts/epics.md) · [历史测试摘要](../evidence/screenshots/test-logs/historical-results.md)
 
 ## RULE-001 隔离 SQLite 功能回归
 
@@ -12,7 +12,6 @@
 - **依据**。[SQLite fixture](../backend/tests/conftest.py#L9) · [pytest 配置](../backend/pytest.ini#L1) · [测试计划 §7](test_plan.md#L164)
 - **检查方式**。在 PowerShell 切换到 `backend/` 并确认项目 Python 能导入 `aiosqlite`。设置规则中的开关，执行 `python -m pytest tests`，记录通过、失败及跳过项，核对 MySQL 用例标记为跳过。
 - **当前验证状态**。已静态核对命令和 fixture。本次未运行常规回归。
-- **团队评审状态**。待团队评审。
 
 ## RULE-002 在专用 MySQL 上验证并发
 
@@ -22,7 +21,6 @@
 - **依据**。[并发 fixture](../backend/tests/test_dispatcher_concurrency.py#L39) · [测试执行原则](test_plan.md#L69) · [风险 R-02](risk_lisk.md#L40)
 - **检查方式**。检查 fixture 能否明确绑定可丢弃专用库，验证错库会拒绝执行，并确认同库后端已停止。前置条件满足后，在 `backend/` 清除 `SKIP_MYSQL_TESTS`，单独运行 `python -m pytest tests/test_dispatcher_concurrency.py -v`。
 - **当前验证状态**。已静态核对固定连接和删表行为。专用库配置、库名保护及 MySQL 执行结果待验证。
-- **团队评审状态**。待团队评审。
 
 ## RULE-003 验收单进程部署
 
@@ -32,7 +30,6 @@
 - **依据**。[应用生命周期](../backend/app/main.py#L18) · [健康接口](../backend/app/api/routes/health.py#L6) · [架构 AD-3](../_bmad-output/planning-artifacts/architecture/ARCHITECTURE-SPINE.md#L63) · [部署手册 §5.1](测试与部署手册.md#L100)
 - **检查方式**。按手册在目标环境以单工作进程启动，Windows 启动参数中省略 `--reload`。检查启动日志中的后台实例、`GET /health` 的 200，执行一次数据库读写并用受控任务观察调度、运行和退出。
 - **当前验证状态**。已静态核对服务入口和手册。本次未启动后端或执行部署验收。
-- **团队评审状态**。待团队评审。
 
 ## RULE-004 保持严格 FCFS
 
@@ -42,7 +39,6 @@
 - **依据**。[调度器队首查询](../backend/app/core/dispatcher.py#L48) · [FCFS-01～04](test_plan.md#L81) · [调度器测试](../backend/tests/test_dispatcher.py#L124)
 - **检查方式**。准备提交时间不同及相同的排队任务，核对分配记录按时间、ID 升序。再令队首的资源不足，后续任务所需卡可用，确认整个队列保持原先顺序且没有新分配。
 - **当前验证状态**。已静态核对排序和阻塞路径。现有 FCFS 用例可复用，同时间排序和阻塞场景待复验。
-- **团队评审状态**。待团队评审。
 
 ## RULE-005 按型号整组分配空闲 GPU
 
@@ -52,7 +48,6 @@
 - **依据**。[单卡与多卡选择](../backend/app/core/dispatcher.py#L77) · [架构 ADR-8](../_bmad-output/planning-artifacts/architecture/ARCHITECTURE-SPINE.md#L232) · [多卡测试](../backend/tests/test_multigpu.py#L52)
 - **检查方式**。准备按 ID 排列的 A、B、B 三张空闲卡。测试单卡分配到最小 ID。多卡请求两张并指定 B 时核对两张 B 卡同时绑定。另起相同环境，省略偏好时检查任务继续排队，状态、绑定和日志无部分写入。
 - **当前验证状态**。已静态核对同型号选择、型号偏好和资源不足分支。未运行现有多卡测试。
-- **团队评审状态**。待团队评审。
 
 ## RULE-006 原子提交分配变更
 
@@ -62,7 +57,6 @@
 - **依据**。[分配事务](../backend/app/core/dispatcher.py#L58) · [架构 AD-1](../_bmad-output/planning-artifacts/architecture/ARCHITECTURE-SPINE.md#L41) · [100 路争用用例](../backend/tests/test_dispatcher_concurrency.py#L216)
 - **检查方式**。在符合 RULE-002 的 MySQL 环境核对实际隔离级别与 AD-1 的 `REPEATABLE READ` 一致。准备一张空闲卡和 100 个任务，并发触发 100 次分配，暂停回收，核对唯一绑定和一条 `ALLOCATE`，并补验其余 99 个任务仍为 `QUEUED`。另在提交前注入错误，核对任务、卡及分配记录均无部分写入。
 - **当前验证状态**。已静态核对行锁、提交边界和既有单绑定、单日志断言。MySQL 运行、99 个等待断言和异常回滚待补验。
-- **团队评审状态**。待团队评审。
 
 ## RULE-007 按子进程结果转换任务状态
 
@@ -72,7 +66,6 @@
 - **依据**。[进程启动分支](../backend/app/core/process_manager.py#L155) · [退出状态写回](../backend/app/core/process_manager.py#L280) · [LIFE-03～05、LIFE-08](test_plan.md#L123) · [进程管理测试](../backend/tests/test_process_manager.py#L51)
 - **检查方式**。分别提交正常退出、非零退出和无法启动的受控命令。对成功启动的任务观察任务和 GPU 同为 `RUNNING`，再核对三种场景的最终状态、结束时间和退出码。
 - **当前验证状态**。已静态核对状态写回及对应测试代码。本次未执行这些用例。
-- **团队评审状态**。待团队评审。
 
 ## RULE-008 回收任务占用的全部 GPU
 
@@ -82,7 +75,6 @@
 - **依据**。[批量回收](../backend/app/core/process_manager.py#L280) · [终止与回收路由](../backend/app/api/routes/tasks.py#L157) · [多卡释放测试](../backend/tests/test_multigpu.py#L200) · [手册终止场景](测试与部署手册.md#L251)
 - **检查方式**。使用双卡任务分别验证完成、失败和终止。按 GPU ID 核对两张卡均为 `IDLE`、绑定已清除且每卡一条 `RELEASE`。终止路径记录进程及子进程是否退出，独立覆盖失联和终止超时。
 - **当前验证状态**。已静态核对整组回收和现有双卡用例。终止进程树、双卡异常分支及失联回收待补验。
-- **团队评审状态**。待团队评审。
 
 ## RULE-009 保持任务提交契约
 
@@ -92,7 +84,6 @@
 - **依据**。[创建任务路由](../backend/app/api/routes/tasks.py#L26) · [输入模型](../backend/app/schemas/task.py#L8) · [参数边界用例](../backend/tests/test_multigpu.py#L286) · [任务模型](../backend/app/models/task.py#L36)
 - **检查方式**。暂停分配后，分别省略 `gpu_count`、传入 1、64、0 和 65。验证合法请求返回 201 且初始为 `QUEUED`，省略时为 1，无效请求返回 422 且不新增任务。可分配容量在独立资源场景验证。
 - **当前验证状态**。已静态核对 API 校验和初始状态。参数用例待运行，实际容量按 PRD O-05 待确认。
-- **团队评审状态**。待团队评审。
 
 ## RULE-010 保持任务排队序号口径
 
@@ -102,7 +93,6 @@
 - **依据**。[详情路由](../backend/app/api/routes/tasks.py#L74) · [排队序号计算](../backend/app/api/routes/tasks.py#L229) · [活跃和终态测试](../backend/tests/test_tasks.py#L194)
 - **检查方式**。以相同提交时间构造不同任务 ID，加入三种活跃状态及四种终态。在列表和详情中验证活跃任务的全局序号按 ID 打破并列，终态的 `queue_position` 为 `null`。
 - **当前验证状态**。已静态核对状态集合和计数逻辑。现有列表与详情用例未执行，并列场景待复验。
-- **团队评审状态**。待团队评审。
 
 ## RULE-011 保持取消和终止的状态边界
 
@@ -112,7 +102,6 @@
 - **依据**。[取消与终止路由](../backend/app/api/routes/tasks.py#L89) · [取消测试](../backend/tests/test_tasks.py#L231) · [生命周期测试计划](test_plan.md#L123)
 - **检查方式**。使用独立样本遍历任务状态。对可操作状态检查 `CANCELLED` 或 `TERMINATED`。对其余状态检查 HTTP 400 并核对状态和绑定未变。并发场景另按待补验清单执行。
 - **当前验证状态**。已静态核对当前允许状态和错误分支。终止场景、取消与分配竞态、终止与启动竞态待补验。
-- **团队评审状态**。待团队评审。
 
 ## RULE-012 限制运行中 GPU 的维护标记
 
@@ -122,7 +111,6 @@
 - **依据**。[GPU 更新路由](../backend/app/api/routes/gpus.py#L39) · [两个拒绝用例](../backend/tests/test_gpus.py#L125) · [架构评审 AR-05](architecture_review.md#L132)
 - **检查方式**。使待测 GPU 处于 `RUNNING` 并绑定一个任务，分别请求 `MAINTENANCE` 和 `FAULTY`。两次均核对 HTTP 400、GPU 状态仍为 `RUNNING`、`current_task_id` 与操作前相同。
 - **当前验证状态**。已静态核对两条拒绝分支和既有响应断言。绑定保留和管理写入竞态待补验。
-- **团队评审状态**。待团队评审。
 
 ## RULE-013 同步验证前后端接口契约
 
@@ -132,7 +120,6 @@
 - **依据**。[路由注册](../backend/app/main.py#L39) · [前端 API 调用](../frontend/src/App.vue#L227) · [错误响应](../backend/app/utils/middleware.py#L25) · [API 测试](../backend/tests/test_tasks.py#L63)
 - **检查方式**。后端执行任务、GPU 和错误响应相关回归。用浏览器操作提交和两类列表刷新，查看实际路径及列表 `items`。构造一项业务错误，核对返回的 `detail` 和页面反馈。
 - **当前验证状态**。已静态核对直接路由、`items` 与 `detail` 的消费者。本次未运行 API 或页面回归。
-- **团队评审状态**。待团队评审。
 
 ## 待补验与已登记的待确认事项
 
@@ -147,3 +134,5 @@
 | 停机、重启及真实 GPU 映射 | RULE-003、RULE-007、RULE-008 | 复验服务正常和异常退出后的任务及 GPU 对账，确认目标部署平台，实机核对单卡和双卡任务所见设备 UUID、数量与实际占用。见 [NFR-05、NFR-06](../_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md#L95) 和 [O-03](../_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md#L112)。 |
 | 接口口径、角色与状态推送 | RULE-009、RULE-011、RULE-013 | 当前接口保留既有状态边界。并发失败的 HTTP 409、接口版本前缀和取消边界等待 O-01、O-02 决策。角色授权和 WebSocket 按既有计划验收。见 [FR-06](../_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md#L56)、[FR-13](../_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md#L83) 和 [待确认决策](../_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md#L106)。 |
 | 参数上限、测量环境与实际容量 | RULE-005、RULE-009 | 确认目标 GPU 数量和性能测量口径。若纳入 64 卡实配，需覆盖全部 GPU ID 的持久化与释放。见 [O-05](../_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md#L114)。 |
+
+本文档依据项目现有源码、架构设计及测试材料整理，作为项目开发与维护的规则基线，后续根据团队反馈和实际验证结果持续更新。

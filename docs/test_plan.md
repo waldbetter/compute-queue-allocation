@@ -213,4 +213,6 @@ python -m pytest tests/test_dispatcher_concurrency.py -v
 - `backend/testresult.log`：记录 56 项测试中 `test_dispatcher_no_tasks` 失败，原因是测试代码调用 `GPU.where(...)`，同时日志轮转出现 Windows 文件占用错误。
 - `backend/test_output.txt`：记录测试收集阶段 `ModuleNotFoundError: No module named 'app'`。
 
-这些日志来自不同执行批次，不能视为同一次测试结果。当前交付包不会将其写成“当前测试全部通过”。新一轮执行结果应保存到 `evidence/test-logs/`。
+这些日志来自不同执行批次，不能视为同一次测试结果。当前交付包不会将其写成“当前测试全部通过”。新一轮执行结果应保存到 `evidence/screenshots/test-logs/`。
+
+- 2026-12-02 Windows pytest 执行记录：[环境、失败用例与截图](../evidence/screenshots/test-logs/2026-12-02-pytest-run.md)。截图汇总为 82 项通过、5 项失败，耗时 17.98 秒。
