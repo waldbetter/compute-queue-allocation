@@ -2,6 +2,7 @@
 
 - 负责人：陈心瑶。
 - 业务基线：`7299331`；实验材料合并版本：`b01a4f3`。
+- 文档同步基线：主分支 `95005da`；本轮更新日期：2026-12-09。
 - 数据分工：刘宇欣提供开发投入，余欣宇整理测试与架构材料，李之尹整理需求与流程材料，陈心瑶汇总分析。
 
 ## 1. 实验 A
@@ -36,8 +37,11 @@
 | `backend/all_test3.txt` | 67 项通过，52.93 秒，3 条 mysql 标记警告 | 历史整体通过批次 |
 | `backend/testresult.log` | 收集 56 项，至少一项失败 | Dispatcher 模型调用和日志占用问题 |
 | `backend/test_output.txt` | 收集阶段失败 | `app` 模块路径配置 |
+| [2026-12-02 测试记录](../evidence/screenshots/test-logs/2026-12-02-pytest-run.md) | 收集 87 项，82 项通过、5 项失败，耗时 17.98 秒 | 5 项失败集中在 `tests/test_process_manager.py` |
 
 以上按历史批次分别列示。实验原表中的两项故事测试结果另行保留为 pass。
+
+12 月 2 日记录由余欣宇执行，截图展示了进程启动、零退出码完成、非零退出码、服务关闭及日志文件创建相关失败。后续由刘宇欣、余欣宇结合完整堆栈复核环境、测试前置条件和异常路径。
 
 相关文件：[历史测试结果说明](../evidence/test-logs/historical-results.md)、[测试计划](../docs/test_plan.md)。
 
@@ -46,3 +50,5 @@
 规划将同型号一次分配、FCFS 顺序、逐卡审计和全部释放转化为明确的检查点，有助于区分实现缺陷、性能风险和设计取舍。
 
 维护重点是同步规格、旧故事、实现和测试数据，包括单卡与多卡描述、轮询与 WebSocket 方案、角色权限范围，以及两套并发测试的连接保护和异常处理。
+
+需求与流程材料已合入主分支，现可直接查阅[PRD](../_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md)、[项目规则](../docs/project-context.md)、[AI 决策日志](../docs/decision-log.md)及[AI 使用记录](../docs/ai-usage.md)。决策日志已收录 3 条有截图支持的人工不采纳记录，分别涉及同型号组队、MVP 保留 FCFS 和队首等待策略。

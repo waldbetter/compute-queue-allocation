@@ -3,7 +3,7 @@
 - 整理人：陈心瑶。
 - 主要对象：CHG-02，多卡同型号分配（story 3-9）。
 - 关联对象：CHG-01 任务终止、CHG-03 严格 FCFS 队首阻塞。
-- 相关材料：[SPEC](../_bmad-output/specs/spec-gpu-queue-allocation/SPEC.md)、(../docs/change_impact.md)、[测试汇总](../evidence/test-logs/historical-results.md)。
+- 相关材料：[SPEC](../_bmad-output/specs/spec-gpu-queue-allocation/SPEC.md)、[变更分析](../docs/change_impact.md)、[测试汇总](../evidence/test-logs/historical-results.md)。
 
 ## 1. 变更内容
 
@@ -32,6 +32,7 @@ SPEC Q6 将多卡同型号分配标记为“2026-10-29 新增”。任务由原�
 | `67c8cda`，余欣宇 | 增加架构评审、风险和变更分析 |
 | `7299331`，余欣宇，2026-11-28 | 增加根目录回归、并发测试和历史结果说明 |
 | 2026-12-04，陈心瑶 | 合并主分支，整理实验、评审与测试材料，开展补充核查 |
+| `95005da`，主分支同步 | 需求与流程材料已合入；补充 2026-12-02 测试截图记录及 3 条人工否决记录 |
 
 
 ## 4. 影响分析与核查
@@ -71,10 +72,11 @@ story 3-9 的开发投入为 90 分钟，已计入实验 A。
 | `backend/all_test3.txt` | 67 项通过，52.93 秒，3 条警告 |
 | `backend/testresult.log` | 收集 56 项，至少一项 Dispatcher 测试失败，并出现日志占用问题 |
 | `backend/test_output.txt` | 因模块路径等问题在收集阶段失败 |
+| [2026-12-02 测试截图记录](../evidence/screenshots/test-logs/2026-12-02-pytest-run.md) | 收集 87 项，82 项通过、5 项失败，耗时 17.98 秒；失败均位于 `tests/test_process_manager.py` |
 
 实验原表中的 story 3-6、3-9 测试结果均为 pass，手册场景 9 列出 15 项多卡测试。
 
-终止进程树、真实 MySQL 行锁和 CUDA 设备映射列为专项验证项目。本地补充核查发现的测试前置条件问题单列于[结果汇总](results-summary.md)。
+12 月 2 日记录中的失败涉及进程启动、退出状态、退出码、服务关闭和日志创建，应结合完整堆栈核对运行环境及测试前置条件。终止进程树、真实 MySQL 行锁和 CUDA 设备映射列为专项验证项目；各批次结果见[结果汇总](results-summary.md)。
 
 ## 7. 实验结论
 

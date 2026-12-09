@@ -3,7 +3,8 @@
 - 整理负责人：陈心瑶（实验与报告）。
 - 项目成员：刘宇欣、余欣宇、李之尹、陈心瑶。
 - 远端仓库：<https://github.com/waldbetter/compute-queue-allocation>。
-- 业务基线：主分支 `7299331`；实验材料合并版本：`b01a4f3`。
+- 业务核查基线：`7299331`；早期实验材料合并版本：`b01a4f3`。
+- 文档同步基线：主分支 `95005da`
 
 ## 1. 项目目标和范围
 
@@ -37,13 +38,6 @@
 
 多卡功能的追溯示例为：CAP-2 同型号一次分配约束 → story 3-9 → `Dispatcher.try_allocate_gpu()` → `test_multigpu_allocates_two_same_model`、`test_multigpu_insufficient_blocks_fcfs_head`。
 
-需求分支 `feat/bmad-req-docs` 包括以下材料。相关成果已纳入本报告的需求追溯和成员贡献说明：
-
-- [PRD](https://github.com/waldbetter/compute-queue-allocation/blob/9af786a/_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md)。
-- [项目规则](https://github.com/waldbetter/compute-queue-allocation/blob/9af786a/docs/project-context.md)：13 条，待团队评审。
-- [决策日志](https://github.com/waldbetter/compute-queue-allocation/blob/9af786a/docs/decision-log.md)。
-- [AI 使用说明](https://github.com/waldbetter/compute-queue-allocation/blob/9af786a/docs/ai-usage.md)。
-
 规格维护的重点包括：旧单卡描述与多卡实现的同步、WebSocket 规划与当前轮询实现的对齐，以及角色权限范围的确认。
 
 ## 3. 架构决策与人工复核
@@ -57,6 +51,8 @@
 | 逗号串记录多卡 | SPEC Q6、Task 模型 | 简化关联结构；需约束长度、设备映射和一致性 |
 
 架构评审关注 MySQL 行锁、服务退出状态恢复与设备索引。在报告中将队首阻塞归为调度策略，将跨型号 DDP 问题归为性能风险，并分别整理运行失败与环境问题。
+
+[AI 决策日志](decision-log.md)已收录 3 条有截图支持的人工不采纳记录：DEC-007 保留同型号组队、DEC-004 在 MVP 中保留 FCFS 而不启用优先级、DEC-008 保留队首等待。
 
 ## 4. 实验 A：开发投入与测试结果
 
@@ -94,16 +90,19 @@
 | `backend/all_test3.txt` | 67 项通过，52.93 秒，3 条 mysql 标记警告 | 历史整体通过批次 |
 | `backend/testresult.log` | 收集 56 项，至少一个 Dispatcher 测试失败 | 模型调用及 Windows 日志占用 |
 | `backend/test_output.txt` | 收集阶段失败 | `app` 模块路径配置 |
+| [2026-12-02 测试记录](../evidence/screenshots/test-logs/2026-12-02-pytest-run.md) | 收集 87 项，82 项通过、5 项失败，17.98 秒 | 失败均位于 `tests/test_process_manager.py` |
+
+12 月 2 日测试由余欣宇在 Windows 11、Python 3.12.10、pytest 8.4.2 环境执行，失败涉及进程启动、正常退出、非零退出码、关闭和日志创建。截图记录与上述历史批次分别列示，后续结合完整堆栈复核。
 
 规划的主要收益在于统一检查对象：FCFS 顺序、同型号一次分配、逐卡审计及全部释放。维护工作需要同步规格、旧故事、实现与测试前置条件。
 
 | 后续事项 | 当前状态 |
 | --- | --- |
-| 完整回归与异常路径 | 待复核失败用例、测试前置条件及版本对应关系 |
+| 完整回归与异常路径 | 复核 12 月 2 日进程管理测试的 5 项失败、前置条件及版本对应关系 |
 | MySQL 锁竞争与回滚 | 待专用 `_test` 数据库验证 |
 | 真实 GPU 映射、进程树与重启恢复 | 待相应环境验证 |
 | 数据字段与升级 | 待处理多卡字符串容量和迁移方案 |
-| 需求文档维护与 AI 决策记录 | 在已提交材料基础上开展规则评审与记录补充 |
+| 需求文档维护与 AI 决策记录 | 需求文档已合入主分支；继续开展规则评审，并将 3 条人工否决记录补充至课程要求 |
 
 两项实验与历史测试结果已整理在[结果汇总](../experiments/results-summary.md)，各测试批次分别记录。
 
@@ -113,8 +112,8 @@
 | --- | --- | --- |
 | 刘宇欣 | 开发实现 | 模型、API、调度、进程管理、前端、手册和截图；`ad964a4`、`e8913ca`、`2a04f45`、`6847e8c`、`23fdaa9` 等 |
 | 余欣宇 | 测试与架构 | 架构评审、风险、测试计划、变更分析、缺陷模板和回归测试；`67c8cda`、`092db91`、`7299331` |
-| 李之尹 | 需求与流程 |  PRD、Epic、项目规则、决策日志及 AI 使用说明，提交号 `9af786a` |
-| 陈心瑶 | 实验与报告 | 实验计划、原始数据、实验分析、变更记录、结果汇总与最终报告；`1b47e53`、`4aaa42b`、`18dc454`  |
+| 李之尹 | 需求与流程 | PRD、Epic、项目规则、决策日志及 AI 使用说明，另补充测试截图记录；`9af786a`、`2be296c`、`1ee7028`，已通过 PR #1、PR #2 合入主分支 |
+| 陈心瑶 | 实验与报告 | 实验计划、原始数据、实验分析、变更记录、结果汇总与最终报告；`1b47e53`、`4aaa42b`、`18dc454`、`c9bb661`、`1ba87d5`、`95dd1dd` |
 
 
 ## 8. 交付结论
