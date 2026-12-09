@@ -21,7 +21,7 @@
 | 实机 GPU | 真实 CUDA 任务需要 NVIDIA GPU、兼容驱动及任务自身的 Python/CUDA 依赖。目标机的设备映射与进程退出行为待实机验证。 |
 | 测试 | pytest、pytest-asyncio。SQLite 常规回归另需安装 `aiosqlite`，MySQL 并发验证使用专用隔离库。 |
 
-以下以 **Windows PowerShell、本机单后端进程**演示。Linux 目标部署和完整安装、运行流程待在目标环境验证。 [测试与部署手册](docs/测试与部署手册.md) · [历史测试摘要](evidence/screenshots/test-logs/historical-results.md)
+以下以 **Windows PowerShell、本机单后端进程**演示。Linux 目标部署和完整安装、运行流程待在目标环境验证。 [测试与部署手册](docs/测试与部署手册.md) · [历史测试摘要](evidence/test-logs/historical-results.md)
 
 ## 目录结构
 
@@ -32,6 +32,7 @@
 │   └── tests/            SQLite 功能回归、MySQL 并发和多卡用例
 ├── frontend/             Vue 页面、Vite 配置和 npm 依赖
 ├── docs/                 部署、测试、评审和课程交付文档
+├── experiments/          实验方案、原始数据、分析与结果汇总
 ├── evidence/screenshots/ 演示截图、历史测试摘要和记录模板
 ├── _bmad/                BMAD 安装清单、配置及流程脚本
 ├── _bmad-output/         SPEC、架构、PRD、Epic 和历史 Sprint 状态
@@ -128,6 +129,7 @@ MySQL 并发用例有独立的数据库连接，且会建表和删表。执行�
 | 故事、测试追溯与历史排期 | [Epic 与 Story](_bmad-output/planning-artifacts/epics.md) · [历史 Sprint 状态](_bmad-output/implementation-artifacts/sprint-status.yaml) |
 | 部署、测试与证据 | [测试与部署手册](docs/测试与部署手册.md) · [系统测试计划](docs/test_plan.md) · [演示及测试证据](evidence/screenshots/) |
 | 评审、变更与风险 | [架构评审](docs/architecture_review.md) · [变更影响](docs/change_impact.md) · [风险清单](docs/risk_lisk.md) |
+| 实验与最终报告 | [实验汇总](experiments/results-summary.md) · [实验影响分析](docs/change-impact.md) · [最终报告](docs/final-report.md) · [Git 差异说明](evidence/diffs/d-experiment-b-evidence.md) |
 | 课程交付与 AI 使用 | [代理规则](AGENTS.md) · [项目规则与验证](docs/project-context.md) · [AI 决策日志](docs/decision-log.md) · [AI 使用记录](docs/ai-usage.md) |
 
 ## 团队分工
@@ -138,4 +140,4 @@ MySQL 并发用例有独立的数据库连接，且会建表和删表。执行�
 | 实验开发与验证 | 实验 A 数据记载成员 A 参与 Story 3-6 和 3-9 的开发，成员 B 记录相应测试。开发工时为回忆估算。实验计划和原始数据的 Git 提交作者为 `Yyyyy116`（`1b47e53`、`4aaa42b`）。 [实验记录出处](docs/ai-usage.md#早期项目记录) |
 | 测试与架构验证 | 项目文档标注成员 B 为负责人，范围包括测试计划、架构评审、风险和变更影响。相关文档由 `YuXinyu327` 提交（`67c8cda`）。 [测试计划](docs/test_plan.md) · [架构评审](docs/architecture_review.md) |
 | 需求与BMAD流程 | 成员C `fantoonyebo` (Commit`9af786a`、`2be296c`,合并`PR #1`) 新增 [PRD](_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md)、[PRD 决策日志](_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/.memlog.md)、[AGENTS.md](AGENTS.md)、[课程版项目规则](docs/project-context.md)、[AI 决策日志](docs/decision-log.md)和 [AI 使用记录](docs/ai-usage.md)。补充[测试记录](./evidence/screenshots/test-logs/2026-12-02-pytest-run.md)。 |
-| 其他成员与交付责任人 | 需求、课程材料、其他模块的正式负责人及成员代号与账号对应关系待团队确认。 |
+| 实验与报告 | 成员 D `Yyyyy116`（Commit `1b47e53`、`4aaa42b`、`18dc454`、`c9bb661`、`1ba87d5`、`95dd1dd`）完成[实验 A 方案](experiments/experiment-a-plan.md)、[原始数据整理](experiments/experiment-a-raw.csv)、[实验 A 分析](experiments/experiment-a-analysis.md)、[实验 B 记录](experiments/experiment-b-record.md)、[结果汇总](experiments/results-summary.md)、[变更影响分析](docs/change-impact.md)和[最终报告](docs/final-report.md)，整理[Git 差异材料](evidence/diffs/d-experiment-b-evidence.md)，汇总开发、测试及需求文档形成实验结论。 |
