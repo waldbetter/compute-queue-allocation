@@ -2,6 +2,20 @@
 
 软件工程项目管理课程作业（BMAD 方法论实践）。系统用于实验室或课题组共享单台物理机的 GPU。成员在 Web 页面提交本机可执行的训练或推理命令，调度器按提交顺序分配 GPU，进程管理器执行命令、记录结果并回收资源。
 
+## 小组成员名单
+|学号|姓名|
+|---|---|
+|2601027171|李之尹|
+|2601020017|余欣宇|
+|2601020024| 刘宇欣|
+|2601027163| 陈心瑶|
+
+## 作业要求说明
+1. 和bmad智能体交互的过程：
+- 否决记录：[AI 决策日志](docs/decision-log.md) 
+- 同意记录： [AI 使用记录](docs/ai-usage.md)
+2. 项目文件结构：[跳转到目录结构](#目录结构)
+
 ## 核心功能
 
 - **GPU 资源登记与状态管理**。通过 API 登记 GPU、修改状态和备注。页面展示卡的型号、显存、状态和当前任务，GPU 管理页当前为只读。
@@ -26,17 +40,51 @@
 ## 目录结构
 
 ```text
-├── backend/
-│   ├── app/              后端入口、API、调度器、进程管理和数据库模型
-│   ├── scripts/          MySQL 表初始化脚本
-│   └── tests/            SQLite 功能回归、MySQL 并发和多卡用例
-├── frontend/             Vue 页面、Vite 配置和 npm 依赖
-├── docs/                 部署、测试、评审和课程交付文档
-├── evidence/screenshots/ 演示截图、历史测试摘要和记录模板
-├── _bmad/                BMAD 安装清单、配置及流程脚本
-├── _bmad-output/         SPEC、架构、PRD、Epic 和历史 Sprint 状态
-├── AGENTS.md             BMAD 项目规则，待团队评审
-└── requirements.txt      后端依赖
+├── backend/                              FastAPI 后端
+│   ├── app/                              应用入口 main.py 与配置 config.py
+│   │   ├── api/routes/                   健康检查、任务和 GPU 接口
+│   │   ├── core/                         dispatcher.py 分配 GPU，process_manager.py 管理任务进程
+│   │   ├── models/                       用户、GPU、任务和分配日志的 ORM 模型
+│   │   ├── schemas/                      任务和 GPU 接口的请求与响应模型
+│   │   ├── infrastructure/mysql/         数据库引擎与异步会话
+│   │   └── utils/                        错误处理、中间件和日志配置
+│   ├── scripts/init_db.py                初始化 MySQL 数据表
+│   ├── tests/                            接口、调度、多卡、进程管理及 MySQL 并发测试
+│   └── pytest.ini                        pytest 配置
+├── frontend/                             Vue 前端
+│   ├── src/                              main.js 挂载应用，App.vue 实现概览、任务和 GPU 页面
+│   ├── vite.config.js                    Vite 配置
+│   └── package.json                      npm 依赖和运行脚本
+├── docs/                                 课程交付文档
+│   ├── ai-usage.md                       AI 工具、Skills 与使用记录
+│   ├── decision-log.md                   AI 建议的否决记录与截图依据
+│   ├── project-context.md                13 条项目规则、依据与验证状态
+│   ├── test_plan.md                      系统测试计划与执行记录索引
+│   ├── 测试与部署手册.md                 环境配置、部署与演示步骤
+│   ├── architecture_review.md            架构评审
+│   ├── change_impact.md                  变更影响分析
+│   └── risk_lisk.md                      项目风险清单
+├── evidence/screenshots/                 系统演示截图与 pytest 运行截图
+│   ├── 2026-12-02-pytest-environment.png  pytest 会话信息与用例执行过程
+│   ├── 2026-12-02-pytest-summary.png      pytest 结果汇总与失败用例
+│   ├── test-logs/                        测试执行记录
+│   │   ├── 2026-12-02-pytest-run.md      回归结果、失败用例与对应截图
+│   │   ├── historical-results.md         历史测试结果摘要
+│   │   └── run-log-template.md           测试执行记录模板
+│   └── defects/                          缺陷记录模板
+├── Pictures/                             课程文档引用的原始截图
+│   ├── Request/                          需求整理与 BMAD 工作过程
+│   ├── Coding/                           开发阶段的 AI 交互
+│   │   └── DenyAI/                       决策日志引用的 AI 建议否决截图
+│   └── Testing/                          pytest 运行过程与结果
+├── _bmad/                                BMAD 安装清单、配置与流程脚本
+├── _bmad-output/                         BMAD 项目产物
+│   ├── specs/                            SPEC、接口契约、状态机、数据库设计与 Story 清单
+│   ├── planning-artifacts/               architecture/ 中的架构设计、prds/ 中的 PRD 及 epics.md
+│   └── implementation-artifacts/         sprint-status.yaml 记录的历史迭代状态
+├── AGENTS.md                             BMAD 项目规则，待团队评审
+├── requirements.txt                      后端 Python 依赖
+└── README.md                             项目说明与运行指南
 ```
 
 ## 安装与运行
