@@ -35,7 +35,7 @@
 | 实机 GPU | 真实 CUDA 任务需要 NVIDIA GPU、兼容驱动及任务自身的 Python/CUDA 依赖。目标机的设备映射与进程退出行为待实机验证。 |
 | 测试 | pytest、pytest-asyncio。SQLite 常规回归另需安装 `aiosqlite`，MySQL 并发验证使用专用隔离库。 |
 
-以下以 **Windows PowerShell、本机单后端进程**演示。Linux 目标部署和完整安装、运行流程待在目标环境验证。 [测试与部署手册](docs/测试与部署手册.md) · [历史测试摘要](evidence/screenshots/test-logs/historical-results.md)
+以下以 **Windows PowerShell、本机单后端进程**演示。Linux 目标部署和完整安装、运行流程待在目标环境验证。 [测试与部署手册](docs/测试与部署手册.md) · [历史测试摘要](evidence/test-logs/historical-results.md)
 
 ## 目录结构
 
@@ -85,7 +85,44 @@
 ├── AGENTS.md                             BMAD 项目规则，待团队评审
 ├── requirements.txt                      后端 Python 依赖
 └── README.md                             项目说明与运行指南
+├── backend/
+│   ├── app/              后端入口、API、调度器、进程管理和数据库模型
+│   ├── scripts/          MySQL 表初始化脚本
+│   └── tests/            SQLite 功能回归、MySQL 并发和多卡用例
+├── frontend/             Vue 页面、Vite 配置和 npm 依赖
+├── docs/                 部署、测试、评审和课程交付文档
+├── experiments/          实验方案、原始数据、分析与结果汇总
+├── evidence/
+│   ├── screenshots/      运行截图与测试截图
+│   ├── test-logs/        测试执行记录与模板
+│   ├── defects/          缺陷记录
+│   └── diffs/            Git 差异说明
+├── Pictures/             各成员的 AI 交互截图（Coding / Request / Testing）
+├── tests/                根目录补充回归用例（部分与 backend/tests/ 重叠，待统一）
+├── _bmad/                BMAD 安装清单、配置及流程脚本
+├── _bmad-output/         SPEC、架构、PRD、Epic 和历史 Sprint 状态
+├── AGENTS.md             BMAD 项目规则，待团队评审
+└── requirements.txt      后端依赖
 ```
+
+## 目录与文件负责人
+
+主负责人负责提交、维护和保证文件可用；协作者提供内容与审查。角色代号与课程分工要求一致，姓名与账号对应关系见下节。
+
+| 目录或文件 | 主负责人 | 协作 |
+| --- | --- | --- |
+| `backend/app/` | 刘宇欣（A） | 余欣宇（B） |
+| `frontend/` | 刘宇欣（A） | — |
+| `backend/tests/` | 余欣宇（B） | 刘宇欣（A） |
+| `docs/测试与部署手册.md` | 刘宇欣（A） | 余欣宇（B） |
+| `docs/test_plan.md`、`architecture_review.md`、`risk_lisk.md`、`change_impact.md` | 余欣宇（B） | 陈心瑶（D） |
+| `docs/project-context.md`、`decision-log.md`、`ai-usage.md`、`README.md` | 李之尹（C） | 全组 |
+| `_bmad/`、`_bmad-output/` | 李之尹（C） | 全组 |
+| `experiments/`、`docs/final-report.md`、`docs/change-impact.md` | 陈心瑶（D） | 全组 |
+| `evidence/screenshots/` | 刘宇欣（A） | 全组 |
+| `evidence/test-logs/`、`evidence/diffs/` | 余欣宇（B） | 陈心瑶（D） |
+| `evidence/defects/` | 刘宇欣（A） | 余欣宇（B） |
+| `Pictures/` | 各成员分别提供 | 李之尹（C）汇总 |
 
 ## 目录与文件负责人
 
@@ -195,10 +232,25 @@ MySQL 并发用例有独立的数据库连接，且会建表和删表。执行�
 | 故事、测试追溯与历史排期 | [Epic 与 Story](_bmad-output/planning-artifacts/epics.md) · [历史 Sprint 状态](_bmad-output/implementation-artifacts/sprint-status.yaml) |
 | 部署、测试与证据 | [测试与部署手册](docs/测试与部署手册.md) · [系统测试计划](docs/test_plan.md) · [演示及测试证据](evidence/screenshots/) |
 | 评审、变更与风险 | [架构评审](docs/architecture_review.md) · [变更影响](docs/change_impact.md) · [风险清单](docs/risk_lisk.md) |
+| 实验与最终报告 | [实验汇总](experiments/results-summary.md) · [实验影响分析](docs/change-impact.md) · [最终报告](docs/final-report.md) · [Git 差异说明](evidence/diffs/d-experiment-b-evidence.md) |
 | 课程交付与 AI 使用 | [代理规则](AGENTS.md) · [项目规则与验证](docs/project-context.md) · [AI 决策日志](docs/decision-log.md) · [AI 使用记录](docs/ai-usage.md) |
 
 ## 团队分工
 
+四人分别承担开发、测试与架构、需求与流程、实验与报告四类职责。角色代号（A/B/C/D）沿用课程分工要求的定义，后文一律使用姓名。
+
+| 姓名 | 角色 | GitHub | 主要交付 | 代表提交 |
+| --- | --- | --- | --- | --- |
+| 刘宇欣 | A 开发 | `waldbetter` | 后端实现（模型、API、调度器、进程管理）、Vue 前端、部署与测试手册、运行截图、[开发工时与缺陷记录](docs/刘宇欣-开发工时与缺陷记录.md) | `2a04f45`、`6847e8c`、`a447e1d`、`23fdaa9` |
+| 余欣宇 | B 测试与架构 | `YuXinyu327` | [测试计划](docs/test_plan.md)、[架构评审](docs/architecture_review.md)、[风险清单](docs/risk_lisk.md)、[变更分析](docs/change_impact.md)、回归用例与测试证据 | `67c8cda`、`092db91`、`7299331` |
+| 李之尹 | C 需求与流程 | `fantoonyebo` | [PRD](_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md)、[Epic 与故事](_bmad-output/planning-artifacts/epics.md)、[项目规则](docs/project-context.md)、[决策日志](docs/decision-log.md)、[AI 使用记录](docs/ai-usage.md)、本 README | `9af786a`、`2be296c`、`1ee7028`（PR #1、PR #2） |
+| 陈心瑶 | D 实验与报告 | `Yyyyy116` | [实验 A 方案](experiments/experiment-a-plan.md)与[分析](experiments/experiment-a-analysis.md)、[实验 B 记录](experiments/experiment-b-record.md)、[结果汇总](experiments/results-summary.md)、[变更影响分析](docs/change-impact.md)、[最终报告](docs/final-report.md) | `1b47e53`、`4aaa42b`、`18dc454`、`c9bb661`、`1ba87d5`、`95dd1dd` |
+
+补充说明：
+
+- 实验 A 原始数据中的参与者列使用代号 `A`、`B`，对应刘宇欣、余欣宇；该列属于实验原始数据，未改写。
+- 主责不等于独自完成。例如架构评审由余欣宇提交，但实现细节由刘宇欣提供；实验结果由陈心瑶整理，原始数据由刘宇欣和余欣宇分别提供。
+- 各文档的实际负责人另见上节「目录与文件负责人」。
 四人分别承担开发、测试与架构、需求与流程、实验与报告四类职责。角色代号（A/B/C/D）沿用课程分工要求的定义，后文一律使用姓名。
 
 | 姓名 | 角色 | GitHub | 主要交付 | 代表提交 |
