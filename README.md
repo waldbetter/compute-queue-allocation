@@ -33,12 +33,37 @@
 ├── frontend/             Vue 页面、Vite 配置和 npm 依赖
 ├── docs/                 部署、测试、评审和课程交付文档
 ├── experiments/          实验方案、原始数据、分析与结果汇总
-├── evidence/screenshots/ 演示截图、历史测试摘要和记录模板
+├── evidence/
+│   ├── screenshots/      运行截图与测试截图
+│   ├── test-logs/        测试执行记录与模板
+│   ├── defects/          缺陷记录
+│   └── diffs/            Git 差异说明
+├── Pictures/             各成员的 AI 交互截图（Coding / Request / Testing）
+├── tests/                根目录补充回归用例（部分与 backend/tests/ 重叠，待统一）
 ├── _bmad/                BMAD 安装清单、配置及流程脚本
 ├── _bmad-output/         SPEC、架构、PRD、Epic 和历史 Sprint 状态
 ├── AGENTS.md             BMAD 项目规则，待团队评审
 └── requirements.txt      后端依赖
 ```
+
+## 目录与文件负责人
+
+主负责人负责提交、维护和保证文件可用；协作者提供内容与审查。角色代号与课程分工要求一致，姓名与账号对应关系见下节。
+
+| 目录或文件 | 主负责人 | 协作 |
+| --- | --- | --- |
+| `backend/app/` | 刘宇欣（A） | 余欣宇（B） |
+| `frontend/` | 刘宇欣（A） | — |
+| `backend/tests/` | 余欣宇（B） | 刘宇欣（A） |
+| `docs/测试与部署手册.md` | 刘宇欣（A） | 余欣宇（B） |
+| `docs/test_plan.md`、`architecture_review.md`、`risk_lisk.md`、`change_impact.md` | 余欣宇（B） | 陈心瑶（D） |
+| `docs/project-context.md`、`decision-log.md`、`ai-usage.md`、`README.md` | 李之尹（C） | 全组 |
+| `_bmad/`、`_bmad-output/` | 李之尹（C） | 全组 |
+| `experiments/`、`docs/final-report.md`、`docs/change-impact.md` | 陈心瑶（D） | 全组 |
+| `evidence/screenshots/` | 刘宇欣（A） | 全组 |
+| `evidence/test-logs/`、`evidence/diffs/` | 余欣宇（B） | 陈心瑶（D） |
+| `evidence/defects/` | 刘宇欣（A） | 余欣宇（B） |
+| `Pictures/` | 各成员分别提供 | 李之尹（C）汇总 |
 
 ## 安装与运行
 
@@ -134,10 +159,17 @@ MySQL 并发用例有独立的数据库连接，且会建表和删表。执行�
 
 ## 团队分工
 
-| 工作 | 现有记录 |
-| --- | --- |
-| 核心后端、前端与早期规划材料 | Git 将调度与执行、多卡、前端和早期 BMAD 规划相关提交记在 `waldbetter` 名下。代表提交为 `2a04f45`、`6847e8c` 和 `3310d38`。 |
-| 实验开发与验证 | 实验 A 数据记载成员 A 参与 Story 3-6 和 3-9 的开发，成员 B 记录相应测试。开发工时为回忆估算。实验计划和原始数据的 Git 提交作者为 `Yyyyy116`（`1b47e53`、`4aaa42b`）。 [实验记录出处](docs/ai-usage.md#早期项目记录) |
-| 测试与架构验证 | 项目文档标注成员 B 为负责人，范围包括测试计划、架构评审、风险和变更影响。相关文档由 `YuXinyu327` 提交（`67c8cda`）。 [测试计划](docs/test_plan.md) · [架构评审](docs/architecture_review.md) |
-| 需求与BMAD流程 | 成员C `fantoonyebo` (Commit`9af786a`、`2be296c`,合并`PR #1`) 新增 [PRD](_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md)、[PRD 决策日志](_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/.memlog.md)、[AGENTS.md](AGENTS.md)、[课程版项目规则](docs/project-context.md)、[AI 决策日志](docs/decision-log.md)和 [AI 使用记录](docs/ai-usage.md)。补充[测试记录](./evidence/screenshots/test-logs/2026-12-02-pytest-run.md)。 |
-| 实验与报告 | 成员 D `Yyyyy116`（Commit `1b47e53`、`4aaa42b`、`18dc454`、`c9bb661`、`1ba87d5`、`95dd1dd`）完成[实验 A 方案](experiments/experiment-a-plan.md)、[原始数据整理](experiments/experiment-a-raw.csv)、[实验 A 分析](experiments/experiment-a-analysis.md)、[实验 B 记录](experiments/experiment-b-record.md)、[结果汇总](experiments/results-summary.md)、[变更影响分析](docs/change-impact.md)和[最终报告](docs/final-report.md)，整理[Git 差异材料](evidence/diffs/d-experiment-b-evidence.md)，汇总开发、测试及需求文档形成实验结论。 |
+四人分别承担开发、测试与架构、需求与流程、实验与报告四类职责。角色代号（A/B/C/D）沿用课程分工要求的定义，后文一律使用姓名。
+
+| 姓名 | 角色 | GitHub | 主要交付 | 代表提交 |
+| --- | --- | --- | --- | --- |
+| 刘宇欣 | A 开发 | `waldbetter` | 后端实现（模型、API、调度器、进程管理）、Vue 前端、部署与测试手册、运行截图、[开发工时与缺陷记录](docs/刘宇欣-开发工时与缺陷记录.md) | `2a04f45`、`6847e8c`、`a447e1d`、`23fdaa9` |
+| 余欣宇 | B 测试与架构 | `YuXinyu327` | [测试计划](docs/test_plan.md)、[架构评审](docs/architecture_review.md)、[风险清单](docs/risk_lisk.md)、[变更分析](docs/change_impact.md)、回归用例与测试证据 | `67c8cda`、`092db91`、`7299331` |
+| 李之尹 | C 需求与流程 | `fantoonyebo` | [PRD](_bmad-output/planning-artifacts/prds/prd-compute-queue-allocation-2026-11-25/prd.md)、[Epic 与故事](_bmad-output/planning-artifacts/epics.md)、[项目规则](docs/project-context.md)、[决策日志](docs/decision-log.md)、[AI 使用记录](docs/ai-usage.md)、本 README | `9af786a`、`2be296c`、`1ee7028`（PR #1、PR #2） |
+| 陈心瑶 | D 实验与报告 | `Yyyyy116` | [实验 A 方案](experiments/experiment-a-plan.md)与[分析](experiments/experiment-a-analysis.md)、[实验 B 记录](experiments/experiment-b-record.md)、[结果汇总](experiments/results-summary.md)、[变更影响分析](docs/change-impact.md)、[最终报告](docs/final-report.md) | `1b47e53`、`4aaa42b`、`18dc454`、`c9bb661`、`1ba87d5`、`95dd1dd` |
+
+补充说明：
+
+- 实验 A 原始数据中的参与者列使用代号 `A`、`B`，对应刘宇欣、余欣宇；该列属于实验原始数据，未改写。
+- 主责不等于独自完成。例如架构评审由余欣宇提交，但实现细节由刘宇欣提供；实验结果由陈心瑶整理，原始数据由刘宇欣和余欣宇分别提供。
+- 各文档的实际负责人另见上节「目录与文件负责人」。
